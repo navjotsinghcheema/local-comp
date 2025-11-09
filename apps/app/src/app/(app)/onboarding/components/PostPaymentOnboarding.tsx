@@ -136,6 +136,7 @@ export function PostPaymentOnboarding({
                   <FormField
                     name={step.key}
                     render={({ field }) => (
+                    // TODO: why custom render? custom input component?
                       <FormItem>
                         <FormControl>
                           <OnboardingStepInput

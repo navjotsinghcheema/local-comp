@@ -3,6 +3,19 @@ import { db } from '@db';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
+/*
+  Handles routing for the root page based on user authentication and organization status.
+  - If no session, redirects to /auth
+  - If no active organization:
+    - If pending invite exists, redirects to /invite/[inviteId]
+    - Else redirects to /setup
+  - If intent is to create additional org, redirects to /setup
+  - If org exists but onboarding not completed, redirects to /onboarding/[orgId]
+  - If member record not found, redirects to /setup
+  - Else redirects to /[orgId]/frameworks
+  Preserves search parameters in all redirects.  
+*/
+
 export default async function RootPage({
   searchParams,
 }: {

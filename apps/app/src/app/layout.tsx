@@ -107,12 +107,12 @@ export default async function Layout({ children }: { children: React.ReactNode }
         {env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID && (
           <LinkedInInsight partnerId={env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID} />
         )}
-        <NuqsAdapter>
-          <Providers session={session}>
+        <NuqsAdapter> {/* typesafe url based state management*/}
+          <Providers session={session}> {/* Additional providers config: next theme, JWT token management */}
             <main>{children}</main>
           </Providers>
         </NuqsAdapter>
-        <Toaster richColors />
+        <Toaster richColors /> {/* similar to toasty container from CW codebase */}
         <VercelAnalytics />
       </body>
     </html>

@@ -8,6 +8,7 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
+// TODO: work in progress? Unable to find a redirect to /setup/go/[id] in the codebase.
 export default async function RunPage({ params }: PageProps) {
   const { id } = await params;
   const cookieStore = await cookies();

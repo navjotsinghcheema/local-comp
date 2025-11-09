@@ -20,6 +20,7 @@ export function OrganizationSetupForm({
   initialData,
   currentStep,
 }: OrganizationSetupFormProps) {
+  // TODO: Incomplete? loadingFrameworks state is defined but not used.
   const [isLoadingFrameworks, setIsLoadingFrameworks] = useState(false);
   const router = useRouter();
 

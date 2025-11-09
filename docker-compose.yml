@@ -15,6 +15,11 @@ services:
       - packages/db/.env
     command: sh -lc "bunx prisma generate --schema=node_modules/@trycompai/db/dist/schema.prisma && bun packages/db/prisma/seed/seed.js"
   app:
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrator:
+        condition: service_completed_successfully
     build:
       context: .
       dockerfile: Dockerfile
@@ -39,6 +44,16 @@ services:
       target: portal
       args:
         NEXT_PUBLIC_BETTER_AUTH_URL: ${BETTER_AUTH_URL_PORTAL}
+        # NEXT_PUBLIC_PORTAL_URL: ${NEXT_PUBLIC_PORTAL_URL}
+        # NEXT_PUBLIC_POSTHOG_KEY: ${NEXT_PUBLIC_POSTHOG_KEY:-}
+        # NEXT_PUBLIC_POSTHOG_HOST: ${NEXT_PUBLIC_POSTHOG_HOST:-}
+        # NEXT_PUBLIC_IS_DUB_ENABLED: ${NEXT_PUBLIC_IS_DUB_ENABLED}
+        # NEXT_PUBLIC_GTM_ID: ${NEXT_PUBLIC_GTM_ID}
+        # NEXT_PUBLIC_LINKEDIN_PARTNER_ID: ${NEXT_PUBLIC_LINKEDIN_PARTNER_ID}
+        # NEXT_PUBLIC_LINKEDIN_CONVERSION_ID: ${NEXT_PUBLIC_LINKEDIN_CONVERSION_ID}
+        # NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL: ${NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL}
+        # NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+
     ports:
       - '3002:3000'
     env_file:

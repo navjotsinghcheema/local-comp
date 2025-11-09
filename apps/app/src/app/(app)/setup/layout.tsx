@@ -10,6 +10,10 @@ export default async function SetupLayout({ children }: { children: React.ReactN
 
   // If user already belongs to an org, route to their latest org instead of re-running setup
   const session = await auth.api.getSession({ headers: await headers() });
+  
+  // TODO: Intent values should not be directly hardcoded as they can break major part of the app flow. 
+  // They should be moved to a shared constants file.
+
   if (session && intent !== 'create-additional') {
     const userOrg = await db.organization.findFirst({
       where: {
