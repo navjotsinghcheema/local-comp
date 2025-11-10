@@ -1,5 +1,7 @@
 can you create a route diagram if I provide the list of routes and the route links (reasons why those routes are connected or navigate among)
 
+FOR THE USER FACING APPLICATION
+
 Root route (/)
 - Navigates to /auth if no session in detected
 - If no active organisation is detected
@@ -59,3 +61,13 @@ Frameworks (/[orgId]/frameworks)
 Shared triggers 
 - side panel which only shows when user in sub routes of /orgId from the list including their sub routes [‘/frameworks’, ‘/policies’, ‘/tasks’, ‘/people’, ‘/risks’, ‘/vendors’, ‘/integrations’, ‘/cloud-tests’, ‘settings-page’]
 - It has buttons to navigate from any of these to any of these
+
+FOR ADMIN PORTAL
+
+Auth route
+- similar responsibilities as the user facing application
+
+Home route /[orgID]
+- similar redirects to auth as the above
+
+Policy route /policy/[policyID]

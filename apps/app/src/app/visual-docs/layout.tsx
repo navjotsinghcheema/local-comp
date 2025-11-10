@@ -6,9 +6,7 @@ export const metadata: Metadata = {
 }
 
 export default function VisualDocsLayout({ children }: { children: React.ReactNode }) {
-    return <html lang="en">
-        <body className="w-full min-h-screen bg-gray-900 p-8 overflow-auto">
-            {children}
-        </body>
-    </html>
+    return <div className="w-full h-screen bg-gray-900 p-8 overflow-auto">
+        {children}
+    </div>
 }
